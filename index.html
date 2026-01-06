@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Work With Priyam | Freelancer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{
+  background:linear-gradient(120deg,#0b0b0b,#111);
+  color:#fff;
+  animation:fade 1.2s ease;
+}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+h1{margin-bottom:10px}
+p{opacity:.8}
+
+/* Button */
+.btn{
+  display:inline-block;
+  background:linear-gradient(135deg,#ff7a18,#ffb347);
+  color:#000;
+  padding:14px 30px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:600;
+  margin:25px 0;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+/* Services */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:20px;
+  padding:30px;
+}
+.card{
+  background:#141414;
+  padding:20px;
+  border-radius:18px;
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 10px 30px rgba(255,160,60,.2);
+}
+
+/* Login box */
+.box{
+  max-width:360px;
+  margin:30px auto;
+  background:#141414;
+  padding:25px;
+  border-radius:20px;
+}
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:10px 0;
+  border:none;
+  border-radius:10px;
+  font-size:15px;
+}
+textarea{resize:none;height:120px}
+button{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:20px;
+  background:#ff9f43;
+  font-weight:600;
+}
+</style>
+</head>
+
+<body>
+
+<div style="text-align:center;padding:60px 20px">
+  <h1>Work With Priyam</h1>
+  <p>Freelancer • Creative • Business</p>
+
+  <a class="btn" target="_blank"
+  href="https://www.instagram.com/work.with.priyam?igsh=MW03dWl6YW41dmp1Mg==">
+  View Instagram
+  </a>
+</div>
+
+<!-- SERVICES -->
+<div class="services">
+  <div class="card">✍️ Writing</div>
+  <div class="card">🎬 Video Editing</div>
+  <div class="card">🎨 Design</div>
+  <div class="card">💻 Web Development</div>
+  <div class="card">🎵 Music Making</div>
+  <div class="card">💡 Idea Supply</div>
+</div>
+
+<!-- LOGIN -->
+<div class="box" id="loginBox">
+  <h3>Sign in to Hire</h3>
+  <input type="tel" id="mobile" placeholder="Enter Mobile Number">
+  <button onclick="login()">Continue</button>
+</div>
+
+<!-- MESSAGE -->
+<div class="box" id="msgBox" style="display:none">
+  <h3>Send Message</h3>
+  <textarea id="msg" placeholder="Write your message..."></textarea>
+  <button onclick="sendMsg()">Send via WhatsApp</button>
+</div>
+
+<script>
+function login(){
+  let m=document.getElementById("mobile").value;
+  if(m.length<10){alert("Enter valid number");return;}
+  document.getElementById("loginBox").style.display="none";
+  document.getElementById("msgBox").style.display="block";
+}
+
+function sendMsg(){
+  let text=document.getElementById("msg").value;
+  if(text.trim()==""){alert("Write a message");return;}
+  let number="917980381307";
+  let url=`https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  window.open(url,"_blank");
+}
+</script>
+
+</body>
+</html>
